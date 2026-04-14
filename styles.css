@@ -1,0 +1,275 @@
+/* Colores profesionales y limpios */
+:root {
+    --azul-oscuro: #1A365D;
+    --azul-claro: #2B6CB0;
+    --fondo-gris: #F7FAFC;
+    --texto-oscuro: #2D3748;
+    --texto-claro: #718096;
+    --borde: #E2E8F0;
+    --verde-destacado: #C6F6D5;
+    --verde-texto: #22543D;
+    --verde-fondo: #F0FFF4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--fondo-gris);
+    color: var(--texto-oscuro);
+    padding: 20px;
+}
+
+/* Contenedor central */
+.contenedor-principal {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cabecera {
+    margin-bottom: 25px;
+}
+
+.cabecera h1 {
+    color: var(--azul-oscuro);
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.cabecera p {
+    color: var(--texto-claro);
+    font-size: 15px;
+}
+
+/* NUEVO: Estilos del Panel de Resumen */
+.panel-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tarjeta-resumen {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid var(--borde);
+    text-align: center;
+}
+
+.tarjeta-resumen.destacado {
+    background-color: var(--verde-fondo);
+    border-color: var(--verde-destacado);
+}
+
+.tarjeta-resumen h3 {
+    font-size: 13px;
+    color: var(--texto-claro);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.numero-grande {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--azul-oscuro);
+}
+
+.tarjeta-resumen.destacado .numero-grande {
+    color: var(--verde-texto);
+}
+
+/* Panel de Trabajo (Formulario y Tabla) */
+.panel-trabajo {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr; /* Le di un poquito más de ancho a la tabla */
+    gap: 20px;
+}
+
+/* Tarjetas base */
+.tarjeta {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid var(--borde);
+}
+
+.tarjeta h2 {
+    font-size: 18px;
+    color: var(--azul-oscuro);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--fondo-gris);
+    padding-bottom: 10px;
+}
+
+/* Formulario */
+.grupo-input {
+    margin-bottom: 15px;
+}
+
+.grupo-input label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--texto-oscuro);
+}
+
+.grupo-input input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+    background-color: #FAFAFA;
+}
+
+.grupo-input input:focus {
+    border-color: var(--azul-claro);
+    background-color: white;
+}
+
+.btn-principal {
+    width: 100%;
+    background-color: var(--azul-oscuro);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-principal:hover {
+    background-color: var(--azul-claro);
+}
+
+/* Tabla y Controles */
+.cabecera-tabla {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.controles-tabla input, .controles-tabla select {
+    padding: 8px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+.contenedor-tabla {
+    overflow-x: auto; /* Por si la tabla se hace muy ancha en pantallas chicas */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+    font-size: 14px;
+}
+
+th {
+    background-color: var(--fondo-gris);
+    color: var(--texto-claro);
+    font-weight: bold;
+}
+
+.observacion-texto {
+    font-size: 12px;
+    color: var(--texto-claro);
+    font-style: italic;
+}
+
+/* Destacar el más barato */
+.mejor-precio td {
+    background-color: var(--verde-fondo);
+}
+
+.etiqueta-barato {
+    background-color: var(--verde-texto);
+    color: white;
+    font-size: 10px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+/* Botones de acción en la tabla */
+.btn-accion {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-editar { color: var(--azul-claro); }
+.btn-eliminar { color: #E53E3E; }
+
+/* Para pantallas chicas (Celulares) */
+@media (max-width: 900px) {
+    .panel-trabajo { grid-template-columns: 1fr; }
+    .panel-resumen { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .cabecera h1 {
+        font-size: 22px;
+    }
+
+    .cabecera p {
+        font-size: 14px;
+    }
+
+    .tarjeta,
+    .tarjeta-resumen {
+        padding: 15px;
+    }
+
+    th, td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .btn-principal {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .controles-tabla {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .controles-tabla input,
+    .controles-tabla select {
+        width: 100%;
+    }
+}
